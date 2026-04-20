@@ -19,6 +19,11 @@ dependencies:
   flutter_tts: ^4.0.2
 
   # Notifications
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.9.4
+
+  # Gallery / file access
+  path_provider: ^2.1.2
 
   # Image picker (gallery)
   image_picker: ^1.0.7

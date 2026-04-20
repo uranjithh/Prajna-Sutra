@@ -31,6 +31,14 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   final onboardingDone = prefs.getBool('onboarding_done') ?? false;
 
+  // Schedule notifications once onboarding is complete.
+  // requestPermission shows the system dialog; scheduleAll rebuilds all alarms.
+  if (onboardingDone) {
+    await NotificationService.requestPermission();
+    final streak = prefs.getInt('streak') ?? 0;
+    await NotificationService.scheduleAll(0, streak);
+  }
+
   runApp(
     ChangeNotifierProvider(
       create: (_) => AppState()..loadState(),
